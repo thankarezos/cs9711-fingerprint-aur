@@ -1,6 +1,6 @@
-pkgbase = libfprint-chipsailing-cs9711-git
-	pkgdesc = Chipsailing CS9711 fingerprint driver based on libfprint
-	pkgver = r1867.ec3ad6e
+pkgbase = libfprint-chipsailing-cs9711-testing-git
+	pkgdesc = Chipsailing CS9711 fingerprint driver based on libfprint (testing-init-cancel branch)
+	pkgver = r2095.28b2e79
 	pkgrel = 1
 	url = https://github.com/thankarezos/libfprint-CS9711
 	arch = x86_64
@@ -19,9 +19,11 @@ pkgbase = libfprint-chipsailing-cs9711-git
 	optdepends = fprintd: fingerprint enrollment and verification
 	provides = libfprint
 	provides = libfprint-2.so
+	provides = libfprint-chipsailing-cs9711-git
 	conflicts = libfprint
 	conflicts = cs9711-fingerprint-git
-	source = libfprint-CS9711::git+https://github.com/thankarezos/libfprint-CS9711.git#branch=cs9711-rebase
+	conflicts = libfprint-chipsailing-cs9711-git
+	source = libfprint-CS9711::git+https://github.com/thankarezos/libfprint-CS9711.git#branch=cs9711-testing-init-cancel
 	sha256sums = SKIP
 
-pkgname = libfprint-chipsailing-cs9711-git
+pkgname = libfprint-chipsailing-cs9711-testing-git

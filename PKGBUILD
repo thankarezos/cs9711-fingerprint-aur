@@ -1,17 +1,19 @@
 # Maintainer: thankarezos
-pkgname=libfprint-chipsailing-cs9711-git
-pkgver=r1867.ec3ad6e
+# Testing build of the cs9711-testing-init-cancel branch (init-read cancellation fixes).
+pkgname=libfprint-chipsailing-cs9711-testing-git
+_branch=cs9711-testing-init-cancel
+pkgver=r2095.28b2e79
 pkgrel=1
-pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint'
+pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-init-cancel branch)'
 arch=('x86_64')
 url='https://github.com/thankarezos/libfprint-CS9711'
 license=('LGPL-2.1-or-later')
 depends=('glibc' 'gcc-libs' 'glib2' 'libgusb' 'opencv')
 makedepends=('git' 'meson' 'ninja' 'pkgconf' 'doctest' 'gobject-introspection')
 optdepends=('fprintd: fingerprint enrollment and verification')
-provides=('libfprint' 'libfprint-2.so')
-conflicts=('libfprint' 'cs9711-fingerprint-git')
-source=('libfprint-CS9711::git+https://github.com/thankarezos/libfprint-CS9711.git#branch=cs9711-rebase')
+provides=('libfprint' 'libfprint-2.so' 'libfprint-chipsailing-cs9711-git')
+conflicts=('libfprint' 'cs9711-fingerprint-git' 'libfprint-chipsailing-cs9711-git')
+source=("libfprint-CS9711::git+https://github.com/thankarezos/libfprint-CS9711.git#branch=${_branch}")
 sha256sums=('SKIP')
 
 pkgver() {
@@ -19,14 +21,7 @@ pkgver() {
     printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
 }
 
-prepare() {
-    # Adapt only the build copy to Arch's OpenCV 5 pkg-config name.
-    # Do not reapply the retry-delay patch: it is committed in the driver fork.
-    if ! pkg-config --exists opencv4 && pkg-config --exists opencv5; then
-        sed -i "s/dependency('opencv4', required: true)/dependency('opencv5', required: true)/" \
-            "$srcdir/libfprint-CS9711/libfprint/sigfm/meson.build"
-    fi
-}
+# No prepare(): this branch's sigfm/meson.build already accepts opencv4 or opencv5.
 
 build() {
     arch-meson "$srcdir/libfprint-CS9711" "$srcdir/build" \
@@ -39,7 +34,7 @@ build() {
 check() {
     "$srcdir/build/libfprint/sigfm/sigfm-tests"
     meson test -C "$srcdir/build" --no-rebuild --print-errorlogs \
-        fpi-device fpi-ssm fpi-assembling
+        fpi-device fpi-ssm fpi-assembling cs9711
 }
 
 package() {
