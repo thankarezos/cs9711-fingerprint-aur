@@ -1,10 +1,10 @@
 # Maintainer: thankarezos
-# Testing build of the cs9711-testing-init-cancel branch (init-read cancellation fixes).
+# Testing build of the cs9711-testing-combined branch (async transfers and cancellation fixes, thermal limit off).
 pkgname=libfprint-chipsailing-cs9711-testing-git
-_branch=cs9711-testing-init-cancel
-pkgver=r2095.28b2e79
+_branch=cs9711-testing-combined
+pkgver=r2096.727a13d
 pkgrel=1
-pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-init-cancel branch)'
+pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-combined branch)'
 arch=('x86_64')
 url='https://github.com/thankarezos/libfprint-CS9711'
 license=('LGPL-2.1-or-later')
