@@ -1,6 +1,6 @@
 pkgbase = libfprint-chipsailing-cs9711-testing-git
 	pkgdesc = Chipsailing CS9711 fingerprint driver based on libfprint (testing-drain-rearm branch)
-	pkgver = r2102.80fc394
+	pkgver = r2098.e79b095
 	pkgrel = 1
 	url = https://github.com/thankarezos/libfprint-CS9711
 	arch = x86_64
