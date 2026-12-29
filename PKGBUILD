@@ -3,12 +3,12 @@
 pkgname=libfprint-chipsailing-cs9711-testing-git
 _branch=cs9711-testing-combined
 pkgver=r2096.727a13d
-pkgrel=1
+pkgrel=2
 pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-combined branch)'
 arch=('x86_64')
 url='https://github.com/thankarezos/libfprint-CS9711'
 license=('LGPL-2.1-or-later')
-depends=('glibc' 'gcc-libs' 'glib2' 'libgusb' 'opencv')
+depends=('glibc' 'libgcc' 'libstdc++' 'glib2' 'libgusb' 'opencv')
 makedepends=('git' 'meson' 'ninja' 'pkgconf' 'doctest' 'gobject-introspection')
 optdepends=('fprintd: fingerprint enrollment and verification')
 provides=('libfprint' 'libfprint-2.so' 'libfprint-chipsailing-cs9711-git')
