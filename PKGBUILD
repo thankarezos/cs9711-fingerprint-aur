@@ -1,10 +1,10 @@
 # Maintainer: thankarezos
-# Testing build of the cs9711-testing-combined branch (async transfers and cancellation fixes, thermal limit off).
+# Testing build of the cs9711-testing-drain-rearm branch (testing-combined plus stale image drain, scan re-arm and finger lift delay).
 pkgname=libfprint-chipsailing-cs9711-testing-git
-_branch=cs9711-testing-combined
-pkgver=r2096.727a13d
-pkgrel=2
-pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-combined branch)'
+_branch=cs9711-testing-drain-rearm
+pkgver=r2102.80fc394
+pkgrel=1
+pkgdesc='Chipsailing CS9711 fingerprint driver based on libfprint (testing-drain-rearm branch)'
 arch=('x86_64')
 url='https://github.com/thankarezos/libfprint-CS9711'
 license=('LGPL-2.1-or-later')
